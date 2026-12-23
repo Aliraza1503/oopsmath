@@ -18,13 +18,20 @@ export function BottomNav() {
   const { isVibrant, isCobaltDark } = useTheme();
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 safe-pb px-3.5 pb-2.5 pointer-events-none">
-      <nav
-        className={`pointer-events-auto max-w-md mx-auto backdrop-blur-xl grid grid-cols-4 px-2 py-1.5 border border-line shadow-dock transition-all duration-200 ${
-          isCobaltDark ? 'rounded-[22px]' : 'rounded-[26px]'
-        }`}
-        style={{ backgroundColor: 'var(--nr-dock-bg)' }}
-      >
+    <>
+      {/* Match the bottom safe-area inset / gesture handle exactly to the active theme surface */}
+      <div
+        aria-hidden
+        className="fixed bottom-0 left-0 right-0 z-30 pointer-events-none transition-colors duration-200"
+        style={{ height: 'env(safe-area-inset-bottom)', backgroundColor: 'var(--nr-bg)' }}
+      />
+      <div className="fixed bottom-0 left-0 right-0 z-40 safe-pb px-3.5 pb-2.5 pointer-events-none">
+        <nav
+          className={`pointer-events-auto overflow-hidden max-w-md mx-auto backdrop-blur-xl grid grid-cols-4 px-2 py-1.5 border border-line shadow-dock transition-all duration-200 ${
+            isCobaltDark ? 'rounded-[22px]' : 'rounded-[26px]'
+          }`}
+          style={{ backgroundColor: 'var(--nr-dock-bg)' }}
+        >
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
           const active = activeTab === id;
           return (
@@ -46,7 +53,7 @@ export function BottomNav() {
                     isVibrant
                       ? 'absolute inset-x-1.5 inset-y-0.5 rounded-[18px] bg-violet-500/12 border border-violet-500/25 shadow-[inset_0_0_16px_rgba(139,92,246,0.16)]'
                       : isCobaltDark
-                        ? 'absolute inset-x-2 inset-y-0.5 rounded-[14px] bg-[#4D5DFC] shadow-[0_6px_18px_rgba(77,93,252,0.45)]'
+                        ? 'absolute inset-x-2 inset-y-0.5 rounded-[14px] bg-[#4D5DFC] shadow-[0_2px_10px_rgba(77,93,252,0.28)]'
                         : 'absolute inset-x-1.5 inset-y-0.5 rounded-[18px] bg-sky-100/90 border border-sky-200/70'
                   }
                 />
@@ -93,7 +100,8 @@ export function BottomNav() {
             </button>
           );
         })}
-      </nav>
-    </div>
+        </nav>
+      </div>
+    </>
   );
 }

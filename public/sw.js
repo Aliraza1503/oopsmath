@@ -1,4 +1,4 @@
-const CACHE_NAME = 'oopsmath-cache-v1';
+const CACHE_NAME = 'oopsmath-cache-v2';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -39,18 +39,19 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.pathname.startsWith('/api') || url.pathname.startsWith('/socket.io')) return;
 
-  // Navigation requests: network-first so updates land cleanly, offline fallback to cached shell
-  if (request.mode === 'navigate') {
+  // Navigation & manifest requests: network-first so updates (including theme_color) land immediately
+  if (request.mode === 'navigate' || url.pathname === '/manifest.json') {
     event.respondWith(
       fetch(request)
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy));
+            const key = url.pathname === '/manifest.json' ? '/manifest.json' : '/index.html';
+            caches.open(CACHE_NAME).then((cache) => cache.put(key, copy));
           }
           return res;
         })
-        .catch(() => caches.match('/index.html'))
+        .catch(() => caches.match(url.pathname === '/manifest.json' ? '/manifest.json' : '/index.html'))
     );
     return;
   }

@@ -4,6 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#EDF1F5" id="meta-theme-color" />
+    <meta name="msapplication-navbutton-color" content="#EDF1F5" id="meta-navbutton-color" />
+    <meta name="color-scheme" content="light dark" />
     <script>
       (function () {
         try {
@@ -21,12 +23,15 @@
           var theme = saved === 'dark' || saved === 'light' || saved === 'vibrant'
             ? saved
             : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          var bg = theme === 'vibrant' ? '#000000' : theme === 'dark' ? '#141416' : '#EDF1F5';
           document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme === 'light' ? 'light' : 'dark';
+          document.documentElement.style.backgroundColor = bg;
           if (theme === 'dark' || theme === 'vibrant') document.documentElement.classList.add('dark');
           var meta = document.getElementById('meta-theme-color');
-          if (meta) {
-            meta.setAttribute('content', theme === 'vibrant' ? '#000000' : theme === 'dark' ? '#141416' : '#EDF1F5');
-          }
+          if (meta) meta.setAttribute('content', bg);
+          var navMeta = document.getElementById('meta-navbutton-color');
+          if (navMeta) navMeta.setAttribute('content', bg);
         } catch (e) {}
       })();
     </script>

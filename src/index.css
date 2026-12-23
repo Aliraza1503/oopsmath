@@ -3,6 +3,7 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
   --nr-bg: #EDF1F5;
   --nr-surface: #FFFFFF;
   --nr-surface-alt: #F8FAFC;
@@ -22,7 +23,7 @@
   --nr-dock-bg: rgba(255, 255, 255, 0.92);
   --nr-header-bg: rgba(237, 241, 245, 0.84);
   --nr-shadow-card: 0 8px 26px rgba(15, 23, 42, 0.055), 0 1px 2px rgba(15, 23, 42, 0.035);
-  --nr-shadow-dock: 0 14px 38px rgba(15, 23, 42, 0.12), 0 2px 8px rgba(15, 23, 42, 0.05);
+  --nr-shadow-dock: 0 10px 26px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
   --nr-keycap-bg: #FFFFFF;
   --nr-keycap-lip: #CBD5E1;
   --nr-keycap-border: rgba(15, 23, 42, 0.1);
@@ -30,6 +31,7 @@
 
 /* Cobalt-Obsidian Fintech UI */
 [data-theme='dark'] {
+  color-scheme: dark;
   --nr-bg: #141416;
   --nr-surface: #1F2026;
   --nr-surface-alt: #262730;
@@ -49,7 +51,7 @@
   --nr-dock-bg: rgba(27, 28, 34, 0.94);
   --nr-header-bg: rgba(20, 20, 22, 0.88);
   --nr-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.36);
-  --nr-shadow-dock: 0 18px 44px rgba(0, 0, 0, 0.56);
+  --nr-shadow-dock: 0 12px 28px rgba(0, 0, 0, 0.44);
   --nr-keycap-bg: #262730;
   --nr-keycap-lip: #111216;
   --nr-keycap-border: #353745;
@@ -57,6 +59,7 @@
 
 /* Pitch-Black & Electric Violet/Indigo */
 [data-theme='vibrant'] {
+  color-scheme: dark;
   --nr-bg: #000000;
   --nr-surface: #09070F;
   --nr-surface-alt: #0D0A14;
@@ -76,7 +79,7 @@
   --nr-dock-bg: rgba(9, 7, 15, 0.85);
   --nr-header-bg: rgba(3, 1, 7, 0.82);
   --nr-shadow-card: inset 0 1px 0 rgba(196, 181, 253, 0.08), 0 10px 32px rgba(0, 0, 0, 0.65);
-  --nr-shadow-dock: inset 0 1px 0 rgba(196, 181, 253, 0.12), 0 18px 46px rgba(0, 0, 0, 0.8), 0 0 28px rgba(124, 58, 237, 0.16);
+  --nr-shadow-dock: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 28px rgba(0, 0, 0, 0.72);
   --nr-keycap-bg: #0F0B1A;
   --nr-keycap-lip: #05020A;
   --nr-keycap-border: rgba(139, 92, 246, 0.28);
@@ -97,25 +100,28 @@
     background-color: var(--nr-bg);
     color: var(--nr-text);
     background-image:
-      radial-gradient(ellipse 85% 42% at 50% -10%, rgba(186, 230, 253, 0.58), transparent 65%),
-      radial-gradient(ellipse 60% 35% at 100% 8%, rgba(204, 251, 241, 0.4), transparent 60%),
-      radial-gradient(ellipse 55% 40% at 0% 96%, rgba(224, 231, 255, 0.4), transparent 60%);
-    background-attachment: fixed;
+      radial-gradient(ellipse 85% 40% at 50% -10%, rgba(186, 230, 253, 0.48), transparent 62%),
+      radial-gradient(ellipse 58% 30% at 100% 6%, rgba(204, 251, 241, 0.34), transparent 58%);
+    background-repeat: no-repeat;
     transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  #root {
+    min-height: 100dvh;
+    background-color: transparent;
   }
 
   [data-theme='dark'] body {
     background-color: #141416;
-    background-image: linear-gradient(180deg, #141416 0%, #17181C 58%, #1A1A1E 100%);
+    background-image: none;
   }
 
   [data-theme='vibrant'] body {
     background-color: #000000;
     background-image:
-      radial-gradient(ellipse 75% 40% at 50% -8%, rgba(124, 58, 237, 0.22), transparent 68%),
-      radial-gradient(ellipse 48% 36% at 88% 34%, rgba(99, 102, 241, 0.11), transparent 70%),
-      radial-gradient(ellipse 55% 38% at 12% 90%, rgba(139, 92, 246, 0.12), transparent 70%),
-      linear-gradient(180deg, #000000 0%, #05020A 55%, #020105 100%);
+      radial-gradient(ellipse 75% 36% at 50% -8%, rgba(124, 58, 237, 0.2), transparent 64%),
+      radial-gradient(ellipse 46% 30% at 90% 24%, rgba(99, 102, 241, 0.09), transparent 64%);
+    background-repeat: no-repeat;
   }
 
   .num-mono {

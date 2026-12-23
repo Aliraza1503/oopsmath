@@ -9,7 +9,7 @@
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "background_color": "#141416",
-  "theme_color": "#4D5DFC",
+  "theme_color": "#141416",
   "lang": "en-IN",
   "prefer_related_applications": false,
   "categories": ["games", "education", "entertainment"],
