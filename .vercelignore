@@ -1,0 +1,7 @@
+node_modules
+server
+server/node_modules
+Dockerfile
+render.yaml
+server-data.json
+.env

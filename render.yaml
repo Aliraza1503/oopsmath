@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: numrush
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build && npm --prefix server install --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        value: "*"
+      # Optional: add MONGODB_URI in the Render dashboard for persistent MongoDB Atlas storage

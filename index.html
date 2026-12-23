@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#EDF1F5" id="meta-theme-color" />
+    <script>
+      (function () {
+        try {
+          // One-time seamless migration of legacy theme key before first paint
+          var nextKey = 'oopsmath-theme';
+          var oldKey = 'numrush-theme';
+          var saved = localStorage.getItem(nextKey);
+          if (saved === null) {
+            var legacy = localStorage.getItem(oldKey);
+            if (legacy !== null) {
+              localStorage.setItem(nextKey, legacy);
+              saved = legacy;
+            }
+          }
+          var theme = saved === 'dark' || saved === 'light' || saved === 'vibrant'
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark' || theme === 'vibrant') document.documentElement.classList.add('dark');
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) {
+            meta.setAttribute('content', theme === 'vibrant' ? '#000000' : theme === 'dark' ? '#141416' : '#EDF1F5');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="description" content="OopsMath — Fast mental math, 5 verified daily puzzles, and live 1v1 speed duels. Zero ads, zero paywalls, built for daily streaks and instant WhatsApp sharing." />
+    <meta name="application-name" content="OopsMath" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="OopsMath" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <!-- Open Graph / WhatsApp Rich Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://numrush-lyart.vercel.app/" />
+    <meta property="og:site_name" content="OopsMath" />
+    <meta property="og:title" content="OopsMath — Daily Math Puzzles & 1v1 Speed Duels" />
+    <meta property="og:description" content="Play Math Maze, Cross Math, Mini Sudoku, KenKen & live 1v1 Elo speed duels. Zero ads, free forever, installable right to your phone." />
+    <meta property="og:image" content="https://numrush-lyart.vercel.app/og-image.png" />
+    <meta property="og:image:secure_url" content="https://numrush-lyart.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="OopsMath — Daily Math Puzzles and 1v1 Speed Duels" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="OopsMath — Daily Math Puzzles & 1v1 Speed Duels" />
+    <meta name="twitter:description" content="5 daily math puzzles + live 1v1 Elo duels. Zero ads, zero paywalls." />
+    <meta name="twitter:image" content="https://numrush-lyart.vercel.app/og-image.png" />
+
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>OopsMath — Daily Math Puzzles & 1v1 Speed Duels</title>
+  </head>
+  <body class="antialiased selection:bg-[#4D5DFC]/35 selection:text-white overflow-x-hidden">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
